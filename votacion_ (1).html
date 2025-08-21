@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Votación Accionistas Clínica Fátima - Seguro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        .success-message {
+            animation: successPulse 0.6s ease-in-out;
+        }
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 min-h-screen">
+    <!-- Pantalla Principal -->
+    <div id="mainScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full text-center border border-white/20 glow card-hover">
+            <div class="text-6xl mb-6">🗳️</div>
+            <h1 class="text-4xl font-bold text-white mb-4">Sistema de Votación</h1>
+            <h2 class="text-xl text-white/80 mb-2">Accionistas Clínica Fátima</h2>
+            <p class="text-sm text-white/60 mb-8">Sistema Seguro con Historial Persistente</p>
+            <p class="text-white/70 mb-8">Seleccione su rol para continuar</p>
+            <div class="space-y-4">
+                <button onclick="showModeratorLogin()" class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 glow">
+                    👨‍💼 Panel de Moderador
+                </button>
+                <button onclick="showVoterLogin()" class="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105">
+                    🗳️ Acceso Votación
+                </button>
+                <button onclick="showResultsLogin()" class="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105">
+                    📊 Ver Resultados
+                </button>
+            </div>
+            <div class="mt-8 text-xs text-white/50">
+                🔒 Sistema protegido con contraseña<br>
+                💾 Datos guardados automáticamente
+            </div>
+        </div>
+    </div>
+
+    <!-- Login de Moderador -->
+    <div id="moderatorLogin" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full border border-white/20 card-hover">
+            <div class="text-center mb-6">
+                <div class="text-5xl mb-4">👨‍💼</div>
+                <h2 class="text-3xl font-bold text-white">Acceso Moderador</h2>
+                <p class="text-white/70 mt-2">Panel de administración completo</p>
+            </div>
+            <div class="space-y-4">
+                <input type="password" id="moderatorPassword" placeholder="Contraseña de moderador" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                <div id="moderatorError" class="hidden text-red-400 text-center bg-red-900/30 rounded-lg p-2">
+                    ❌ Contraseña incorrecta
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="checkModeratorPassword()" class="flex-1 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                        🚀 Acceder
+                    </button>
+                    <button onclick="showMainScreen()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                        ❌ Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login de Votante -->
+    <div id="voterLogin" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full border border-white/20 card-hover">
+            <div class="text-center mb-6">
+                <div class="text-5xl mb-4">🗳️</div>
+                <h2 class="text-3xl font-bold text-white">Acceso Votante</h2>
+                <p class="text-white/70 mt-2">Ingrese su número de cédula</p>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="voterCedula" placeholder="Número de cédula" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                <div id="voterError" class="hidden text-red-400 text-center bg-red-900/30 rounded-lg p-2">
+                    ❌ Cédula no válida o no registrada
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="checkVoterCedula()" class="flex-1 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                        ✅ Ingresar
+                    </button>
+                    <button onclick="showMainScreen()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                        ❌ Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login de Resultados -->
+    <div id="resultsLogin" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full border border-white/20 card-hover">
+            <div class="text-center mb-6">
+                <div class="text-5xl mb-4">📊</div>
+                <h2 class="text-3xl font-bold text-white">Acceso Resultados</h2>
+                <p class="text-white/70 mt-2">Panel protegido de resultados</p>
+            </div>
+            <div class="space-y-4">
+                <input type="password" id="resultsPassword" placeholder="Contraseña de acceso" class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                <div id="resultsError" class="hidden text-red-400 text-center bg-red-900/30 rounded-lg p-2">
+                    ❌ Contraseña incorrecta
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="checkResultsPassword()" class="flex-1 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                        🚀 Acceder
+                    </button>
+                    <button onclick="showMainScreen()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                        ❌ Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de Moderador -->
+    <div id="moderatorPanel" class="hidden min-h-screen p-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 class="text-4xl font-bold text-white flex items-center gap-3">
+                            👨‍💼 Panel de Moderador
+                            <span class="text-sm bg-red-600 px-3 py-1 rounded-full">ADMIN</span>
+                        </h1>
+                        <p class="text-white/70">Control total del sistema con historial persistente</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="showHistoryModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+                            📋 Historial
+                        </button>
+                        <button onclick="exportData()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+                            📥 Exportar
+                        </button>
+                        <button onclick="testPersistence()" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+                            🧪 Test Persistencia
+                        </button>
+                        <button onclick="showStorageStatus()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+                            💾 Estado Storage
+                        </button>
+                        <button onclick="clearAllData()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+                            🗑️ Limpiar Todo
+                        </button>
+                        <button onclick="showMainScreen()" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition-all duration-300">
+                            🚪 Salir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard de Estadísticas Mejorado -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-r from-green-600 to-green-700 rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl mb-2">📝</div>
+                        <div class="text-3xl font-bold text-white" id="totalQuestions">0</div>
+                        <div class="text-green-100">Preguntas Creadas</div>
+                    </div>
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl mb-2">🔴</div>
+                        <div class="text-3xl font-bold text-white" id="activeQuestions">0</div>
+                        <div class="text-blue-100">Votaciones Activas</div>
+                    </div>
+                    <div class="bg-gradient-to-r from-purple-600 to-purple-700 rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl mb-2">🗳️</div>
+                        <div class="text-3xl font-bold text-white" id="totalVotes">0</div>
+                        <div class="text-purple-100">Votos Totales</div>
+                    </div>
+                    <div class="bg-gradient-to-r from-yellow-600 to-yellow-700 rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl mb-2">📊</div>
+                        <div class="text-3xl font-bold text-white" id="totalParticipation">0%</div>
+                        <div class="text-yellow-100">Participación</div>
+                    </div>
+                </div>
+
+                <!-- Crear Nueva Pregunta -->
+                <div class="bg-white/5 rounded-2xl p-6 mb-8 border border-white/10">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                        ➕ Crear Nueva Pregunta
+                        <span class="text-sm bg-blue-600 px-2 py-1 rounded">Nueva</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <textarea id="newQuestionDescription" placeholder="Escriba su pregunta aquí..." class="w-full p-4 rounded-xl bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 h-24 resize-none"></textarea>
+                        
+                        <div id="optionsContainer" class="space-y-3">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="text-white font-semibold">📝 Opciones de votación:</span>
+                                <button type="button" onclick="addOption()" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-lg text-sm transition-all duration-300 flex items-center gap-1">
+                                    ➕ Agregar Opción
+                                </button>
+                                <span class="text-white/60 text-sm">(Mínimo 2 opciones)</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="optionsGrid">
+                                <div class="option-input-container">
+                                    <input type="text" class="option-input p-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent w-full" placeholder="Opción 1 (requerida)" data-option-number="1">
+                                </div>
+                                <div class="option-input-container">
+                                    <input type="text" class="option-input p-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent w-full" placeholder="Opción 2 (requerida)" data-option-number="2">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <button onclick="createQuestion()" class="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105">
+                                ✅ Crear y Activar
+                            </button>
+                            <button onclick="clearForm()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                                🗑️ Limpiar Formulario
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gestión de Preguntas -->
+                <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                        📋 Gestión de Preguntas
+                        <span class="text-sm bg-purple-600 px-2 py-1 rounded" id="questionsCount">0</span>
+                    </h3>
+                    <div id="questionsList" class="space-y-4 max-h-96 overflow-y-auto"></div>
+                    <div id="noQuestions" class="text-center text-white/60 py-8">
+                        <div class="text-6xl mb-4">📝</div>
+                        <div class="text-xl">No hay preguntas creadas aún</div>
+                        <div class="text-sm mt-2">Cree su primera pregunta usando el formulario de arriba</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Votación -->
+    <div id="votingScreen" class="hidden min-h-screen p-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 class="text-4xl font-bold text-white flex items-center gap-3">
+                            🗳️ Sistema de Votación
+                            <span class="text-sm bg-green-600 px-3 py-1 rounded-full">ACTIVO</span>
+                        </h1>
+                        <p class="text-white/70" id="voterInfo">Bienvenido, accionista</p>
+                    </div>
+                    <button onclick="showMainScreen()" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition-all duration-300">
+                        🚪 Salir
+                    </button>
+                </div>
+                
+                <div id="noActiveVoting" class="text-center text-white/70 text-xl py-12">
+                    <div class="text-8xl mb-6">📭</div>
+                    <div class="text-2xl font-bold mb-2">No hay votaciones activas</div>
+                    <div class="text-lg">Espere a que el moderador active una votación</div>
+                    <div class="text-sm mt-4 bg-white/10 rounded-lg p-4 max-w-md mx-auto">
+                        💡 Las votaciones aparecerán automáticamente cuando estén disponibles
+                    </div>
+                </div>
+                
+                <div id="activeVoting" class="hidden space-y-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Resultados -->
+    <div id="resultsScreen" class="hidden min-h-screen p-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 class="text-4xl font-bold text-white flex items-center gap-3">
+                            📊 Resultados en Tiempo Real
+                            <span class="text-sm bg-purple-600 px-3 py-1 rounded-full">PROTEGIDO</span>
+                        </h1>
+                        <p class="text-white/70">Actualización automática cada 5 segundos</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="showResultsHistoryModal()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+                            📋 Historial
+                        </button>
+                        <button onclick="refreshResults()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center gap-2">
+                            🔄 Actualizar
+                        </button>
+                        <button onclick="showMainScreen()" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-all duration-300">
+                            🏠 Inicio
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="resultsContent">
+                    <div id="noResults" class="text-center text-white/70 text-xl py-12">
+                        <div class="text-8xl mb-6">📈</div>
+                        <div class="text-2xl font-bold mb-2">No hay resultados disponibles</div>
+                        <div class="text-lg">Los resultados aparecerán cuando se inicien las votaciones</div>
+                        <div class="text-sm mt-4 bg-white/10 rounded-lg p-4 max-w-md mx-auto">
+                            📊 Este panel se actualiza automáticamente cada 5 segundos
+                        </div>
+                    </div>
+                    
+                    <div id="activeResults" class="hidden space-y-6"></div>
+                    <div id="historicalResults" class="space-y-6"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirmModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full border border-white/20">
+            <h3 class="text-2xl font-bold text-white mb-4 text-center" id="confirmTitle">⚠️ Confirmar Acción</h3>
+            <p class="text-white/80 mb-6 text-center" id="confirmMessage">¿Está seguro de realizar esta acción?</p>
+            <div class="flex gap-3">
+                <button onclick="confirmAction()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                    ✅ Confirmar
+                </button>
+                <button onclick="hideConfirmModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                    ❌ Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Historial -->
+    <div id="historyModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-4xl w-full max-h-[80vh] overflow-y-auto border border-white/20">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                    📋 Historial del Sistema
+                    <span class="text-sm bg-blue-600 px-2 py-1 rounded" id="historyCount">0</span>
+                </h3>
+                <button onclick="hideHistoryModal()" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-all duration-300">
+                    ❌ Cerrar
+                </button>
+            </div>
+            <div id="historyContent" class="space-y-3 max-h-96 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Historial de Resultados -->
+    <div id="resultsHistoryModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 max-w-5xl w-full max-h-[80vh] overflow-y-auto border border-white/20">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                    📊 Historial de Resultados
+                    <span class="text-sm bg-purple-600 px-2 py-1 rounded" id="resultsHistoryCount">0</span>
+                </h3>
+                <button onclick="hideResultsHistoryModal()" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-all duration-300">
+                    ❌ Cerrar
+                </button>
+            </div>
+            <div id="resultsHistoryContent" class="space-y-4 max-h-96 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Mensaje de Voto Guardado -->
+    <div id="voteSuccessMessage" class="hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
+        <div class="bg-gradient-to-r from-green-600 to-green-700 text-white px-8 py-4 rounded-2xl text-xl font-bold success-message glow border border-green-400">
+            <div class="flex items-center gap-3">
+                <div class="text-2xl">✅</div>
+                <div>Voto guardado</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de accionistas
+        const shareholders = {
+            '1795401': { percentage: 5.88, amount: 24000.00 },
+            '2906374': { percentage: 0.74, amount: 3000.00 },
+            '5201984': { percentage: 1.83, amount: 7456.00 },
+            '5206366': { percentage: 0.48, amount: 1951.50 },
+            '9521300': { percentage: 0.09, amount: 357.00 },
+            '10228159': { percentage: 0.74, amount: 3000.00 },
+            '10522578': { percentage: 0.84, amount: 3428.00 },
+            '10529594': { percentage: 0.29, amount: 1200.00 },
+            '10538539': { percentage: 0.18, amount: 750.00 },
+            '10540552': { percentage: 0.06, amount: 225.00 },
+            '12747919': { percentage: 0.49, amount: 2000.00 },
+            '12749650': { percentage: 0.06, amount: 227.00 },
+            '12753528': { percentage: 0.49, amount: 2000.00 },
+            '12956702': { percentage: 0.49, amount: 2000.00 },
+            '12959435': { percentage: 3.43, amount: 14000.00 },
+            '12964895': { percentage: 0.49, amount: 2000.00 },
+            '12967390': { percentage: 2.94, amount: 12000.00 },
+            '12967809': { percentage: 0.61, amount: 2500.00 },
+            '12968104': { percentage: 0.06, amount: 227.00 },
+            '12970467': { percentage: 0.61, amount: 2500.00 },
+            '12975338': { percentage: 0.49, amount: 2000.00 },
+            '12975537': { percentage: 2.94, amount: 12000.00 },
+            '12977245': { percentage: 0.49, amount: 2000.00 },
+            '12978731': { percentage: 0.44, amount: 1800.00 },
+            '12980032': { percentage: 1.47, amount: 6000.00 },
+            '12980302': { percentage: 0.61, amount: 2500.00 },
+            '12983096': { percentage: 0.49, amount: 2000.00 },
+            '12983252': { percentage: 0.09, amount: 357.29 },
+            '12989629': { percentage: 0.49, amount: 2000.00 },
+            '13006865': { percentage: 0.44, amount: 1800.00 },
+            '13071305': { percentage: 0.49, amount: 2000.00 },
+            '14245042': { percentage: 0.11, amount: 455.00 },
+            '19147170': { percentage: 2.94, amount: 12000.00 },
+            '19228624': { percentage: 0.42, amount: 1714.29 },
+            '19255565': { percentage: 2.94, amount: 12000.00 },
+            '25268146': { percentage: 0.49, amount: 2000.00 },
+            '27061730': { percentage: 0.98, amount: 4000.00 },
+            '27069672': { percentage: 1.47, amount: 6000.00 },
+            '79878300': { percentage: 0.74, amount: 3000.00 },
+            '27075047': { percentage: 0.11, amount: 437.00 },
+            '27078421': { percentage: 0.42, amount: 1714.29 },
+            '27079837': { percentage: 0.16, amount: 636.00 },
+            '16935203': { percentage: 0.74, amount: 3000.00 },
+            '27093911': { percentage: 0.09, amount: 380.00 },
+            '27155865': { percentage: 0.05, amount: 223.00 },
+            '27422210': { percentage: 0.12, amount: 498.00 },
+            '27432290': { percentage: 0.12, amount: 474.00 },
+            '27432639': { percentage: 0.04, amount: 153.00 },
+            '30709375': { percentage: 0.13, amount: 538.00 },
+            '30709455': { percentage: 0.49, amount: 2000.00 },
+            '30709553': { percentage: 0.98, amount: 4000.00 },
+            '30709888': { percentage: 0.12, amount: 494.00 },
+            '30710322': { percentage: 0.84, amount: 3429.00 },
+            '30711540': { percentage: 0.05, amount: 185.00 },
+            '30711544': { percentage: 0.04, amount: 164.00 },
+            '30712282': { percentage: 0.07, amount: 281.00 },
+            '30713346': { percentage: 1.47, amount: 6000.00 },
+            '30715446': { percentage: 0.74, amount: 3000.00 },
+            '30715703': { percentage: 0.07, amount: 281.00 },
+            '30716375': { percentage: 0.14, amount: 556.00 },
+            '30718750': { percentage: 1.47, amount: 6000.00 },
+            '30719207': { percentage: 0.74, amount: 3000.00 },
+            '30722056': { percentage: 2.94, amount: 12000.29 },
+            '30723618': { percentage: 1.47, amount: 6000.00 },
+            '30725315': { percentage: 0.49, amount: 2000.00 },
+            '30729433': { percentage: 0.04, amount: 171.00 },
+            '30729434': { percentage: 0.84, amount: 3429.00 },
+            '30735142': { percentage: 0.86, amount: 3500.00 },
+            '30736725': { percentage: 0.49, amount: 2000.00 },
+            '30738932': { percentage: 1.19, amount: 4859.57 },
+            '32432115': { percentage: 0.33, amount: 1330.00 },
+            '34567960': { percentage: 1.68, amount: 6857.00 },
+            '36753646': { percentage: 0.12, amount: 507.00 },
+            '36951870': { percentage: 0.29, amount: 1200.00 },
+            '39681367': { percentage: 0.61, amount: 2500.00 },
+            '41545619': { percentage: 0.25, amount: 1000.00 },
+            '43864977': { percentage: 0.74, amount: 3000.00 },
+            '51592871': { percentage: 5.88, amount: 24000.00 },
+            '51821604': { percentage: 0.61, amount: 2500.00 },
+            '52265984': { percentage: 2.94, amount: 12000.00 },
+            '52326227': { percentage: 0.39, amount: 1600.00 },
+            '52336170': { percentage: 0.74, amount: 3000.00 },
+            '52702928': { percentage: 0.29, amount: 1200.00 },
+            '52807386': { percentage: 0.49, amount: 2000.00 },
+            '52855299': { percentage: 0.06, amount: 262.00 },
+            '59396648': { percentage: 0.29, amount: 1200.00 },
+            '59665576': { percentage: 0.06, amount: 261.00 },
+            '59814754': { percentage: 0.25, amount: 1000.00 },
+            '59814755': { percentage: 0.49, amount: 2000.00 },
+            '59818399': { percentage: 1.23, amount: 5000.00 },
+            '59834996': { percentage: 2.94, amount: 12000.00 },
+            '59837075': { percentage: 0.49, amount: 2000.00 },
+            '79293598': { percentage: 0.24, amount: 964.29 },
+            '79568722': { percentage: 0.25, amount: 1000.00 },
+            '79751758': { percentage: 0.84, amount: 3428.00 },
+            '79782499': { percentage: 0.54, amount: 2200.00 },
+            '80422207': { percentage: 2.33, amount: 9500.00 },
+            '87067200': { percentage: 0.74, amount: 3000.00 },
+            '87570854': { percentage: 0.64, amount: 2622.00 },
+            '98380902': { percentage: 2.94, amount: 12000.00 },
+            '98384649': { percentage: 0.13, amount: 533.00 },
+            '98388001': { percentage: 1.47, amount: 6000.00 },
+            '98390560': { percentage: 0.74, amount: 3000.00 },
+            '98393829': { percentage: 0.29, amount: 1200.00 },
+            '1085345750': { percentage: 0.26, amount: 1070.00 },
+            '800092198': { percentage: 2.94, amount: 12000.00 },
+            '1018446297': { percentage: 0.12, amount: 500.00 },
+            '1018434497': { percentage: 2.94, amount: 12000.00 },
+            '1018434498': { percentage: 0.49, amount: 2000.00 },
+            '1085248057': { percentage: 0.74, amount: 3000.00 },
+            '1085283673': { percentage: 0.49, amount: 2000.00 },
+            '1085293707': { percentage: 0.42, amount: 1714.50 },
+            '2000001108': { percentage: 2.45, amount: 10000.00 }
+        };
+
+        // Estado del sistema
+        let questions = [];
+        let currentVoter = null;
+        let confirmCallback = null;
+        let systemHistory = [];
+        let resultsHistory = [];
+
+        // Sistema de persistencia de datos mejorado
+        const STORAGE_KEY = 'clinicaFatimaVotingSystem';
+        const BACKUP_KEY = 'clinicaFatimaVotingSystemBackup';
+        // Verifica si localStorage está disponible (móviles/privado pueden bloquearlo)
+        function isLocalStorageAvailable() {
+            try {
+                const k = '__ls_test__' + Date.now();
+                localStorage.setItem(k, 'ok');
+                localStorage.removeItem(k);
+                return true;
+            } catch (e) {
+                console.warn('localStorage no disponible:', e);
+                return false;
+            }
+        }
+
+
+        function saveToStorage() {
+            if (!isLocalStorageAvailable()) { showErrorIndicator('localStorage bloqueado: los cambios no se guardarán'); return false; }
+            try {
+                const data = {
+                    version: '2.0',
+                    questions: questions.map(q => ({
+                        ...q,
+                        voters: Array.from(q.voters), // Convertir Set a Array para JSON
+                        createdAt: q.createdAt.toISOString(),
+                        endedAt: q.endedAt ? q.endedAt.toISOString() : null
+                    })),
+                    systemHistory: systemHistory.map(h => ({
+                        ...h,
+                        timestamp: h.timestamp.toISOString()
+                    })),
+                    resultsHistory: resultsHistory.map(r => ({
+                        ...r,
+                        timestamp: r.timestamp.toISOString()
+                    })),
+                    lastSaved: new Date().toISOString(),
+                    totalSaves: (JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}').totalSaves || 0) + 1
+                };
+                
+                // Crear backup antes de guardar
+                const currentData = localStorage.getItem(STORAGE_KEY);
+                if (currentData) {
+                    localStorage.setItem(BACKUP_KEY, currentData);
+                }
+                
+                // Guardar datos principales
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                
+                // Verificar que se guardó correctamente
+                const verification = localStorage.getItem(STORAGE_KEY);
+                if (verification) {
+                    const parsed = JSON.parse(verification);
+                    if (parsed.version === '2.0' && parsed.lastSaved === data.lastSaved) {
+                        console.log(`✅ Datos guardados correctamente (Save #${data.totalSaves})`);
+                        console.log(`📊 ${data.questions.length} preguntas, ${data.systemHistory.length} eventos`);
+                        
+                        // Mostrar indicador visual de guardado
+                        showSaveIndicator();
+                        return true;
+                    }
+                }
+                
+                throw new Error('Verificación de guardado falló');
+                
+            } catch (error) {
+                console.error('❌ Error guardando datos:', error);
+                showErrorIndicator('Error al guardar datos');
+                
+                // Intentar recuperar desde backup
+                try {
+                    const backupData = localStorage.getItem(BACKUP_KEY);
+                    if (backupData) {
+                        localStorage.setItem(STORAGE_KEY, backupData);
+                        console.log('🔄 Datos restaurados desde backup');
+                    }
+                } catch (backupError) {
+                    console.error('❌ Error restaurando backup:', backupError);
+                }
+                return false;
+            }
+        }
+
+        function loadFromStorage() {
+            if (!isLocalStorageAvailable()) { showErrorIndicator('localStorage no disponible. Trabajando sin persistencia'); return false; }
+            try {
+                console.log('🔍 Cargando datos del sistema...');
+                
+                let savedData = localStorage.getItem(STORAGE_KEY);
+                let isFromBackup = false;
+                
+                // Si no hay datos principales, intentar cargar backup
+                if (!savedData) {
+                    savedData = localStorage.getItem(BACKUP_KEY);
+                    isFromBackup = true;
+                    console.log('🔄 Cargando desde backup...');
+                }
+                
+                if (savedData && savedData !== 'null' && savedData !== 'undefined') {
+                    const data = JSON.parse(savedData);
+                    console.log('📦 Datos encontrados:', {
+                        version: data.version,
+                        questions: data.questions?.length || 0,
+                        history: data.systemHistory?.length || 0,
+                        lastSaved: data.lastSaved,
+                        totalSaves: data.totalSaves || 0,
+                        fromBackup: isFromBackup
+                    });
+                    
+                    // Verificar versión y estructura
+                    if (data && typeof data === 'object') {
+                        // Restaurar preguntas con validación robusta
+                        if (Array.isArray(data.questions)) {
+                            questions = data.questions.map(q => {
+                                try {
+                                    return {
+                                        ...q,
+                                        voters: new Set(Array.isArray(q.voters) ? q.voters : []),
+                                        createdAt: q.createdAt ? new Date(q.createdAt) : new Date(),
+                                        endedAt: q.endedAt ? new Date(q.endedAt) : null,
+                                        // Asegurar que votes existe y tiene la estructura correcta
+                                        votes: q.votes || {}
+                                    };
+                                } catch (err) {
+                                    console.warn('⚠️ Error procesando pregunta:', err);
+                                    return null;
+                                }
+                            }).filter(q => q !== null);
+                        } else {
+                            questions = [];
+                        }
+                        
+                        // Restaurar historiales con validación
+                        if (Array.isArray(data.systemHistory)) {
+                            systemHistory = data.systemHistory.map(h => {
+                                try {
+                                    return {
+                                        ...h,
+                                        timestamp: h.timestamp ? new Date(h.timestamp) : new Date()
+                                    };
+                                } catch (err) {
+                                    console.warn('⚠️ Error procesando historial:', err);
+                                    return null;
+                                }
+                            }).filter(h => h !== null);
+                        } else {
+                            systemHistory = [];
+                        }
+                        
+                        if (Array.isArray(data.resultsHistory)) {
+                            resultsHistory = data.resultsHistory.map(r => {
+                                try {
+                                    return {
+                                        ...r,
+                                        timestamp: r.timestamp ? new Date(r.timestamp) : new Date()
+                                    };
+                                } catch (err) {
+                                    console.warn('⚠️ Error procesando resultados:', err);
+                                    return null;
+                                }
+                            }).filter(r => r !== null);
+                        } else {
+                            resultsHistory = [];
+                        }
+                        
+                        console.log('✅ Datos cargados exitosamente');
+                        console.log(`📊 ${questions.length} preguntas, ${systemHistory.length} eventos, ${resultsHistory.length} resultados`);
+                        
+                        if (isFromBackup) {
+                            console.log('🔄 Datos restaurados desde backup');
+                            // Guardar los datos del backup como principales
+                            setTimeout(() => saveToStorage(), 1000);
+                        }
+                        
+                        // Actualizar pantallas después de cargar
+                        setTimeout(() => {
+                            updateModeratorPanel();
+                            updateVotingDisplay();
+                            updateResultsDisplay();
+                        }, 200);
+                        
+                        return true;
+                    }
+                }
+            } catch (error) {
+                console.error('❌ Error cargando datos:', error);
+                showErrorIndicator('Error cargando datos guardados');
+                
+                // Inicializar con datos vacíos en caso de error
+                questions = [];
+                systemHistory = [];
+                resultsHistory = [];
+            }
+            
+            console.log('📝 Iniciando con datos vacíos');
+            return false;
+        }
+
+        function showSaveIndicator() {
+            const indicator = document.createElement('div');
+            indicator.className = 'fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg z-50 success-message';
+            indicator.innerHTML = '💾 Datos guardados automáticamente';
+            document.body.appendChild(indicator);
+            
+            setTimeout(() => {
+                if (indicator.parentNode) {
+                    indicator.remove();
+                }
+            }, 2000);
+        }
+
+        function showErrorIndicator(message) {
+            const indicator = document.createElement('div');
+            indicator.className = 'fixed top-4 right-4 bg-red-600 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            indicator.innerHTML = `❌ ${message}`;
+            document.body.appendChild(indicator);
+            
+            setTimeout(() => {
+                if (indicator.parentNode) {
+                    indicator.remove();
+                }
+            }, 4000);
+        }
+
+        function verifyDataIntegrity() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                if (!data) return false;
+                
+                const parsed = JSON.parse(data);
+                return parsed.version === '2.0' && 
+                       Array.isArray(parsed.questions) && 
+                       Array.isArray(parsed.systemHistory) && 
+                       parsed.lastSaved;
+            } catch (error) {
+                console.error('❌ Error verificando integridad:', error);
+                return false;
+            }
+        }
+
+        
+        function clearAllData() {
+            if (confirm('⚠️ ¿Está seguro de eliminar TODOS los datos del sistema? Esta acción no se puede deshacer.')) {
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.removeItem(BACKUP_KEY);
+                } catch (e) {
+                    console.error('❌ Error limpiando almacenamiento:', e);
+                }
+                questions = [];
+                systemHistory = [];
+                resultsHistory = [];
+                updateModeratorPanel();
+                updateVotingDisplay();
+                updateResultsDisplay();
+                showSuccessAlert('🗑️ Todos los datos han sido eliminados');
+                addToHistory('Sistema Reiniciado', 'Todos los datos fueron eliminados por el moderador');
+                saveToStorage();
+            }
+        }
+
+        // Funciones de historial
+        function addToHistory(action, details) {
+            const historyEntry = {
+                id: Date.now(),
+                timestamp: new Date(),
+                action: action,
+                details: details,
+                user: getCurrentUser()
+            };
+            systemHistory.unshift(historyEntry);
+            saveToStorage(); // Guardar automáticamente
+        }
+
+        function addToResultsHistory(questionId, questionTitle, snapshot) {
+            const historyEntry = {
+                id: Date.now(),
+                timestamp: new Date(),
+                questionId: questionId,
+                questionTitle: questionTitle,
+                snapshot: snapshot
+            };
+            resultsHistory.unshift(historyEntry);
+            saveToStorage(); // Guardar automáticamente
+        }
+
+        function getCurrentUser() {
+            if (currentVoter) return `Accionista ${currentVoter.cedula}`;
+            return 'Moderador';
+        }
+
+        // Funciones de navegación
+        function showMainScreen() {
+            hideAllScreens();
+            document.getElementById('mainScreen').classList.remove('hidden');
+            currentVoter = null;
+            clearPasswords();
+        }
+
+        function showModeratorLogin() {
+            hideAllScreens();
+            document.getElementById('moderatorLogin').classList.remove('hidden');
+            document.getElementById('moderatorPassword').focus();
+        }
+
+        function showVoterLogin() {
+            hideAllScreens();
+            document.getElementById('voterLogin').classList.remove('hidden');
+            document.getElementById('voterCedula').focus();
+        }
+
+        function showResultsLogin() {
+            hideAllScreens();
+            document.getElementById('resultsLogin').classList.remove('hidden');
+            document.getElementById('resultsPassword').focus();
+        }
+
+        function hideAllScreens() {
+            const screens = ['mainScreen', 'moderatorLogin', 'voterLogin', 'resultsLogin', 'moderatorPanel', 'votingScreen', 'resultsScreen'];
+            screens.forEach(screen => {
+                document.getElementById(screen).classList.add('hidden');
+            });
+        }
+
+        function clearPasswords() {
+            document.getElementById('moderatorPassword').value = '';
+            document.getElementById('resultsPassword').value = '';
+            document.getElementById('moderatorError').classList.add('hidden');
+            document.getElementById('resultsError').classList.add('hidden');
+        }
+
+        // Autenticación
+        function checkModeratorPassword() {
+            const password = document.getElementById('moderatorPassword').value;
+            if (password === 'lucano123') {
+                hideAllScreens();
+                document.getElementById('moderatorPanel').classList.remove('hidden');
+                updateModeratorPanel();
+                clearPasswords();
+                addToHistory('Acceso Moderador', 'Moderador ingresó al panel de administración');
+            } else {
+                showError('moderatorError');
+            }
+        }
+
+        function checkResultsPassword() {
+            const password = document.getElementById('resultsPassword').value;
+            if (password === 'lucano123') {
+                hideAllScreens();
+                document.getElementById('resultsScreen').classList.remove('hidden');
+                updateResultsDisplay();
+                clearPasswords();
+                addToHistory('Acceso Resultados', 'Acceso autorizado al panel de resultados');
+            } else {
+                showError('resultsError');
+            }
+        }
+
+        function checkVoterCedula() {
+            const cedula = document.getElementById('voterCedula').value.trim();
+            if (shareholders[cedula]) {
+                currentVoter = {
+                    cedula: cedula,
+                    data: shareholders[cedula]
+                };
+                hideAllScreens();
+                document.getElementById('votingScreen').classList.remove('hidden');
+                document.getElementById('voterInfo').textContent = `Bienvenido, accionista ${cedula} (${shareholders[cedula].percentage}% - $${shareholders[cedula].amount.toLocaleString()})`;
+                updateVotingDisplay();
+                document.getElementById('voterCedula').value = '';
+                document.getElementById('voterError').classList.add('hidden');
+                addToHistory('Acceso Votante', `Accionista ${cedula} ingresó al sistema de votación`);
+            } else {
+                showError('voterError');
+            }
+        }
+
+        function showError(errorId) {
+            const errorElement = document.getElementById(errorId);
+            errorElement.classList.remove('hidden');
+            setTimeout(() => {
+                errorElement.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Gestión de preguntas
+        function createQuestion() {
+            const questionText = document.getElementById('newQuestionDescription').value.trim();
+            
+            // Obtener todas las opciones dinámicamente
+            const optionInputs = document.querySelectorAll('.option-input');
+            const options = [];
+            
+            optionInputs.forEach(input => {
+                const value = input.value.trim();
+                if (value) {
+                    options.push(value);
+                }
+            });
+
+            if (!questionText || options.length < 2) {
+                alert('⚠️ Por favor complete la pregunta y al menos dos opciones');
+                return;
+            }
+
+            const question = {
+                id: Date.now(),
+                title: questionText,
+                description: '',
+                options: options,
+                votes: {},
+                voters: new Set(),
+                active: true,
+                createdAt: new Date(),
+                endedAt: null
+            };
+
+            // Inicializar votos
+            options.forEach(option => {
+                question.votes[option] = {
+                    count: 0,
+                    percentage: 0,
+                    amount: 0
+                };
+            });
+
+            questions.push(question);
+            clearForm();
+            updateModeratorPanel();
+            updateVotingDisplay();
+            updateResultsDisplay();
+            
+            addToHistory('Pregunta Creada', `"${questionText}" con ${options.length} opciones`);
+            showSuccessAlert('✅ Pregunta creada y activada exitosamente');
+            saveToStorage(); // Guardar automáticamente
+        }
+
+        function clearForm() {
+            document.getElementById('newQuestionDescription').value = '';
+            
+            // Limpiar todas las opciones y resetear a 2 opciones básicas
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.innerHTML = `
+                <div class="option-input-container">
+                    <input type="text" class="option-input p-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent w-full" placeholder="Opción 1 (requerida)" data-option-number="1">
+                </div>
+                <div class="option-input-container">
+                    <input type="text" class="option-input p-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent w-full" placeholder="Opción 2 (requerida)" data-option-number="2">
+                </div>
+            `;
+        }
+
+        function toggleQuestion(questionId) {
+            const question = questions.find(q => q.id === questionId);
+            if (question) {
+                question.active = !question.active;
+                if (!question.active && !question.endedAt) {
+                    question.endedAt = new Date();
+                }
+                updateModeratorPanel();
+                updateVotingDisplay();
+                updateResultsDisplay();
+                
+                const action = question.active ? 'Pregunta Activada' : 'Pregunta Pausada';
+                addToHistory(action, `"${question.title}"`);
+                saveToStorage(); // Guardar automáticamente
+            }
+        }
+
+        function deleteQuestion(questionId) {
+            const question = questions.find(q => q.id === questionId);
+            showConfirmModal(
+                '🗑️ Eliminar Pregunta',
+                '¿Está seguro de eliminar esta pregunta? Esta acción no se puede deshacer y se perderán todos los votos.',
+                () => {
+                    questions = questions.filter(q => q.id !== questionId);
+                    updateModeratorPanel();
+                    updateVotingDisplay();
+                    updateResultsDisplay();
+                    addToHistory('Pregunta Eliminada', `"${question.title}" con ${question.voters.size} votos`);
+                    showSuccessAlert('✅ Pregunta eliminada exitosamente');
+                    saveToStorage(); // Guardar automáticamente
+                }
+            );
+        }
+
+        function editQuestion(questionId) {
+            const question = questions.find(q => q.id === questionId);
+            if (question) {
+                document.getElementById('newQuestionDescription').value = question.title;
+                
+                // Limpiar opciones actuales y crear las necesarias
+                const optionsGrid = document.getElementById('optionsGrid');
+                optionsGrid.innerHTML = '';
+                
+                question.options.forEach((option, index) => {
+                    const optionContainer = document.createElement('div');
+                    optionContainer.className = 'option-input-container';
+                    
+                    const isRequired = index < 2;
+                    const placeholder = isRequired ? `Opción ${index + 1} (requerida)` : `Opción ${index + 1}`;
+                    
+                    optionContainer.innerHTML = `
+                        <div class="flex gap-2">
+                            <input type="text" class="option-input p-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent flex-1" placeholder="${placeholder}" data-option-number="${index + 1}" value="${option}">
+                            ${!isRequired ? `<button type="button" onclick="removeOption(this)" class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-sm transition-all duration-300">🗑️</button>` : ''}
+                        </div>
+                    `;
+                    
+                    optionsGrid.appendChild(optionContainer);
+                });
+                
+                // Eliminar la pregunta original para reemplazarla
+                questions = questions.filter(q => q.id !== questionId);
+                updateModeratorPanel();
+                addToHistory('Pregunta Editada', `"${question.title}" cargada para edición`);
+                showSuccessAlert('📝 Pregunta cargada para edición. Modifique los campos y presione "Crear y Activar"');
+                saveToStorage(); // Guardar automáticamente
+            }
+        }
+
+        // Funciones para gestión dinámica de opciones
+        function addOption() {
+            const optionsGrid = document.getElementById('optionsGrid');
+            const currentOptions = optionsGrid.querySelectorAll('.option-input-container').length;
+            const newOptionNumber = currentOptions + 1;
+            
+            const optionContainer = document.createElement('div');
+            optionContainer.className = 'option-input-container';
+            
+            optionContainer.innerHTML = `
+                <div class="flex gap-2">
+                    <input type="text" class="option-input p-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent flex-1" placeholder="Opción ${newOptionNumber}" data-option-number="${newOptionNumber}">
+                    <button type="button" onclick="removeOption(this)" class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-sm transition-all duration-300 flex items-center gap-1">
+                        🗑️ Eliminar
+                    </button>
+                </div>
+            `;
+            
+            optionsGrid.appendChild(optionContainer);
+            
+            // Enfocar el nuevo input
+            const newInput = optionContainer.querySelector('.option-input');
+            newInput.focus();
+            
+            // Actualizar numeración de placeholders
+            updateOptionPlaceholders();
+        }
+
+        function removeOption(button) {
+            const container = button.closest('.option-input-container');
+            const optionsGrid = document.getElementById('optionsGrid');
+            const totalOptions = optionsGrid.querySelectorAll('.option-input-container').length;
+            
+            // No permitir eliminar si solo quedan 2 opciones
+            if (totalOptions <= 2) {
+                alert('⚠️ Debe mantener al menos 2 opciones');
+                return;
+            }
+            
+            container.remove();
+            updateOptionPlaceholders();
+        }
+
+        function updateOptionPlaceholders() {
+            const optionInputs = document.querySelectorAll('.option-input');
+            optionInputs.forEach((input, index) => {
+                const isRequired = index < 2;
+                const placeholder = isRequired ? `Opción ${index + 1} (requerida)` : `Opción ${index + 1}`;
+                input.placeholder = placeholder;
+                input.setAttribute('data-option-number', index + 1);
+            });
+        }
+
+        // Votación
+        function vote(questionId, option) {
+            if (!currentVoter) return;
+
+            const question = questions.find(q => q.id === questionId);
+            if (!question || !question.active || question.voters.has(currentVoter.cedula)) {
+                return;
+            }
+
+            question.voters.add(currentVoter.cedula);
+            question.votes[option].count++;
+            question.votes[option].percentage += currentVoter.data.percentage;
+            question.votes[option].amount += currentVoter.data.amount;
+
+            // Mostrar mensaje "Voto guardado"
+            showVoteSuccessMessage();
+
+            updateVotingDisplay();
+            updateResultsDisplay();
+            updateModeratorPanel();
+            
+            // Agregar al historial
+            addToHistory('Voto Registrado', `Accionista ${currentVoter.cedula} votó "${option}" en "${question.title}"`);
+            
+            // Crear snapshot para historial de resultados
+            const snapshot = {
+                totalVotes: Object.values(question.votes).reduce((sum, v) => sum + v.count, 0),
+                results: Object.entries(question.votes).map(([opt, data]) => ({
+                    option: opt,
+                    count: data.count,
+                    percentage: data.percentage,
+                    amount: data.amount
+                }))
+            };
+            addToResultsHistory(questionId, question.title, snapshot);
+            saveToStorage(); // Guardar automáticamente
+        }
+
+        function showVoteSuccessMessage() {
+            const message = document.getElementById('voteSuccessMessage');
+            message.classList.remove('hidden');
+            setTimeout(() => {
+                message.classList.add('hidden');
+            }, 2500);
+        }
+
+        function showSuccessAlert(message) {
+            // Crear un alert personalizado más elegante
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 success-message';
+            alertDiv.textContent = message;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        }
+
+        // Modales
+        function showHistoryModal() {
+            document.getElementById('historyModal').classList.remove('hidden');
+            updateHistoryDisplay();
+        }
+
+        function hideHistoryModal() {
+            document.getElementById('historyModal').classList.add('hidden');
+        }
+
+        function showResultsHistoryModal() {
+            document.getElementById('resultsHistoryModal').classList.remove('hidden');
+            updateResultsHistoryDisplay();
+        }
+
+        function hideResultsHistoryModal() {
+            document.getElementById('resultsHistoryModal').classList.add('hidden');
+        }
+
+        function updateHistoryDisplay() {
+            const historyContent = document.getElementById('historyContent');
+            const historyCount = document.getElementById('historyCount');
+            
+            historyCount.textContent = systemHistory.length;
+            historyContent.innerHTML = '';
+
+            if (systemHistory.length === 0) {
+                historyContent.innerHTML = '<div class="text-center text-white/60 py-8"><div class="text-6xl mb-4">📝</div><div class="text-xl">No hay actividad registrada</div></div>';
+                return;
+            }
+
+            systemHistory.forEach(entry => {
+                const historyDiv = document.createElement('div');
+                historyDiv.className = 'bg-white/10 rounded-lg p-4 border border-white/10 card-hover';
+                
+                const actionIcon = {
+                    'Acceso Moderador': '👨‍💼',
+                    'Acceso Votante': '🗳️',
+                    'Acceso Resultados': '📊',
+                    'Pregunta Creada': '➕',
+                    'Pregunta Editada': '✏️',
+                    'Pregunta Activada': '▶️',
+                    'Pregunta Pausada': '⏸️',
+                    'Pregunta Eliminada': '🗑️',
+                    'Voto Registrado': '✅',
+                    'Sistema Reiniciado': '🔄'
+                }[entry.action] || '📝';
+
+                historyDiv.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="text-white font-semibold flex items-center gap-2">
+                                ${actionIcon} ${entry.action}
+                                <span class="text-xs bg-blue-600 px-2 py-1 rounded">${entry.user}</span>
+                            </div>
+                            <div class="text-white/70 text-sm mt-1">${entry.details}</div>
+                        </div>
+                        <div class="text-white/60 text-xs">
+                            ${entry.timestamp.toLocaleString()}
+                        </div>
+                    </div>
+                `;
+                historyContent.appendChild(historyDiv);
+            });
+        }
+
+        function updateResultsHistoryDisplay() {
+            const historyContent = document.getElementById('resultsHistoryContent');
+            const historyCount = document.getElementById('resultsHistoryCount');
+            
+            historyCount.textContent = resultsHistory.length;
+            historyContent.innerHTML = '';
+
+            if (resultsHistory.length === 0) {
+                historyContent.innerHTML = '<div class="text-center text-white/60 py-8"><div class="text-6xl mb-4">📊</div><div class="text-xl">No hay historial de resultados</div></div>';
+                return;
+            }
+
+            resultsHistory.forEach(entry => {
+                const historyDiv = document.createElement('div');
+                historyDiv.className = 'bg-white/10 rounded-lg p-4 border border-white/10 card-hover';
+                
+                let resultsHtml = '';
+                entry.snapshot.results.forEach(result => {
+                    const percentage = entry.snapshot.totalVotes > 0 ? (result.count / entry.snapshot.totalVotes * 100).toFixed(1) : 0;
+                    resultsHtml += `
+                        <div class="flex justify-between text-sm text-white/80 mb-1 bg-white/5 rounded p-2">
+                            <span class="font-medium">${result.option}</span>
+                            <span>${result.count} votos (${percentage}%) - ${result.percentage.toFixed(2)}% - $${result.amount.toLocaleString()}</span>
+                        </div>
+                    `;
+                });
+
+                historyDiv.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex-1">
+                            <div class="text-white font-semibold">📊 ${entry.questionTitle}</div>
+                            <div class="text-white/60 text-xs">${entry.timestamp.toLocaleString()}</div>
+                        </div>
+                        <div class="text-white/70 text-sm bg-purple-600 px-2 py-1 rounded">
+                            ${entry.snapshot.totalVotes} votos
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        ${resultsHtml}
+                    </div>
+                `;
+                historyContent.appendChild(historyDiv);
+            });
+        }
+
+        // Actualización de pantallas
+        function updateModeratorPanel() {
+            // Estadísticas
+            const totalQuestions = questions.length;
+            const activeQuestions = questions.filter(q => q.active).length;
+            const totalVotes = questions.reduce((sum, q) => sum + q.voters.size, 0);
+            const totalParticipation = questions.length > 0 ? 
+                (questions.reduce((sum, q) => sum + Object.values(q.votes).reduce((s, v) => s + v.percentage, 0), 0) / questions.length).toFixed(1) : 0;
+
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            document.getElementById('activeQuestions').textContent = activeQuestions;
+            document.getElementById('totalVotes').textContent = totalVotes;
+            document.getElementById('totalParticipation').textContent = totalParticipation + '%';
+            document.getElementById('questionsCount').textContent = totalQuestions;
+
+            // Lista de preguntas
+            const questionsList = document.getElementById('questionsList');
+            const noQuestions = document.getElementById('noQuestions');
+            
+            if (questions.length === 0) {
+                questionsList.innerHTML = '';
+                noQuestions.classList.remove('hidden');
+                return;
+            }
+            
+            noQuestions.classList.add('hidden');
+            questionsList.innerHTML = '';
+
+            questions.forEach(question => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-white/10 rounded-lg p-6 fade-in border border-white/10 card-hover';
+                
+                const totalVotes = Object.values(question.votes).reduce((sum, v) => sum + v.count, 0);
+                const statusColor = question.active ? 'text-green-400' : 'text-red-400';
+                const statusIcon = question.active ? '🟢' : '🔴';
+                const statusText = question.active ? 'Activa' : 'Finalizada';
+
+                let optionsHtml = '';
+                Object.entries(question.votes).forEach(([option, data]) => {
+                    const percentage = totalVotes > 0 ? (data.count / totalVotes * 100).toFixed(1) : 0;
+                    optionsHtml += `
+                        <div class="flex justify-between text-sm text-white/80 mb-1 bg-white/5 rounded p-2">
+                            <span class="font-medium">${option}</span>
+                            <span>${data.count} votos (${percentage}%) - ${data.percentage.toFixed(2)}% - $${data.amount.toLocaleString()}</span>
+                        </div>
+                    `;
+                });
+
+                questionDiv.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex-1">
+                            <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                                ${question.title}
+                                <span class="text-xs ${question.active ? 'bg-green-600' : 'bg-red-600'} px-2 py-1 rounded">${statusText}</span>
+                            </h4>
+                            ${question.description ? `<p class="text-white/70 mb-2">${question.description}</p>` : ''}
+                            <div class="text-sm text-white/60">
+                                📅 Creada: ${question.createdAt.toLocaleString()} | 
+                                ${question.endedAt ? `🏁 Finalizada: ${question.endedAt.toLocaleString()}` : `${statusIcon} ${statusText}`}
+                            </div>
+                        </div>
+                        <div class="flex gap-2 ml-4">
+                            <button onclick="editQuestion(${question.id})" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-all duration-300">
+                                ✏️ Editar
+                            </button>
+                            <button onclick="toggleQuestion(${question.id})" class="bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-1 rounded text-sm transition-all duration-300">
+                                ${question.active ? '⏸️ Pausar' : '▶️ Activar'}
+                            </button>
+                            <button onclick="deleteQuestion(${question.id})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition-all duration-300">
+                                🗑️ Eliminar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-1 mb-3">
+                        ${optionsHtml}
+                    </div>
+                    <div class="mt-3 text-sm text-white/60 bg-white/5 rounded p-2">
+                        📊 Total: ${totalVotes} votos | 📈 Participación: ${Object.values(question.votes).reduce((sum, v) => sum + v.percentage, 0).toFixed(2)}% | 💰 Monto: $${Object.values(question.votes).reduce((sum, v) => sum + v.amount, 0).toLocaleString()}
+                    </div>
+                `;
+                questionsList.appendChild(questionDiv);
+            });
+        }
+
+        function updateVotingDisplay() {
+            const activeQuestions = questions.filter(q => q.active);
+            const noActiveVoting = document.getElementById('noActiveVoting');
+            const activeVoting = document.getElementById('activeVoting');
+
+            if (activeQuestions.length === 0) {
+                noActiveVoting.classList.remove('hidden');
+                activeVoting.classList.add('hidden');
+                return;
+            }
+
+            noActiveVoting.classList.add('hidden');
+            activeVoting.classList.remove('hidden');
+            activeVoting.innerHTML = '';
+
+            activeQuestions.forEach(question => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-white/5 rounded-2xl p-6 fade-in border border-white/10 card-hover';
+
+                const hasVoted = question.voters.has(currentVoter?.cedula);
+                
+                let optionsHtml = '';
+                question.options.forEach(option => {
+                    const buttonClass = hasVoted ? 
+                        'bg-gray-600 cursor-not-allowed' : 
+                        'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 cursor-pointer pulse-animation';
+                    
+                    optionsHtml += `
+                        <button 
+                            onclick="${hasVoted ? '' : `vote(${question.id}, '${option}')`}" 
+                            class="w-full ${buttonClass} text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 mb-3"
+                            ${hasVoted ? 'disabled' : ''}
+                        >
+                            ${hasVoted ? '✅' : '🗳️'} ${option} ${hasVoted ? '(Ya votaste)' : ''}
+                        </button>
+                    `;
+                });
+
+                questionDiv.innerHTML = `
+                    <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                        ${question.title}
+                        <span class="text-sm bg-green-600 px-2 py-1 rounded">ACTIVA</span>
+                    </h3>
+                    ${question.description ? `<p class="text-white/80 mb-6">${question.description}</p>` : ''}
+                    <div class="max-w-md mx-auto">
+                        ${optionsHtml}
+                    </div>
+                    ${hasVoted ? 
+                        '<div class="text-center text-green-400 font-bold mt-4 text-lg bg-green-900/30 rounded-lg p-3">✅ Su voto ha sido registrado correctamente</div>' : 
+                        '<div class="text-center text-white/70 mt-4 bg-blue-900/30 rounded-lg p-3">🗳️ Seleccione una opción para votar</div>'
+                    }
+                `;
+                activeVoting.appendChild(questionDiv);
+            });
+        }
+
+        function updateResultsDisplay() {
+            const activeQuestions = questions.filter(q => q.active);
+            const finishedQuestions = questions.filter(q => !q.active && q.endedAt);
+            
+            const noResults = document.getElementById('noResults');
+            const activeResults = document.getElementById('activeResults');
+            const historicalResults = document.getElementById('historicalResults');
+
+            if (questions.length === 0) {
+                noResults.classList.remove('hidden');
+                activeResults.classList.add('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+
+            // Resultados activos
+            if (activeQuestions.length > 0) {
+                activeResults.classList.remove('hidden');
+                activeResults.innerHTML = '<h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">🔴 Votaciones en Curso <span class="text-sm bg-green-600 px-2 py-1 rounded">LIVE</span></h3>';
+                
+                activeQuestions.forEach(question => {
+                    const resultDiv = createResultDiv(question, 'bg-gradient-to-r from-green-500 to-green-600');
+                    activeResults.appendChild(resultDiv);
+                });
+            } else {
+                activeResults.classList.add('hidden');
+            }
+
+            // Resultados históricos
+            historicalResults.innerHTML = '';
+            if (finishedQuestions.length > 0) {
+                const historyTitle = document.createElement('h3');
+                historyTitle.className = 'text-2xl font-bold text-white mb-6 flex items-center gap-2';
+                historyTitle.innerHTML = '📋 Historial de Votaciones Finalizadas <span class="text-sm bg-purple-600 px-2 py-1 rounded">ARCHIVO</span>';
+                historicalResults.appendChild(historyTitle);
+
+                finishedQuestions.forEach(question => {
+                    const resultDiv = createResultDiv(question, 'bg-gradient-to-r from-purple-500 to-purple-600');
+                    historicalResults.appendChild(resultDiv);
+                });
+            }
+        }
+
+        function createResultDiv(question, barColor) {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'bg-white/5 rounded-2xl p-6 fade-in border border-white/10 card-hover';
+
+            const totalVotes = Object.values(question.votes).reduce((sum, v) => sum + v.count, 0);
+            const totalParticipation = Object.values(question.votes).reduce((sum, v) => sum + v.percentage, 0);
+            const totalAmount = Object.values(question.votes).reduce((sum, v) => sum + v.amount, 0);
+
+            let optionsHtml = '';
+            Object.entries(question.votes).forEach(([option, data]) => {
+                const percentage = totalVotes > 0 ? (data.count / totalVotes * 100) : 0;
+                
+                optionsHtml += `
+                    <div class="bg-white/10 rounded-lg p-4 mb-3">
+                        <div class="flex justify-between items-center text-white mb-2">
+                            <span class="font-semibold text-lg">${option}</span>
+                            <span class="font-bold">${data.count} votos (${percentage.toFixed(1)}%)</span>
+                        </div>
+                        <div class="text-sm text-white/70 mb-3">
+                            📊 Participación: ${data.percentage.toFixed(2)}% | 💰 Monto: $${data.amount.toLocaleString()}
+                        </div>
+                        <div class="w-full bg-white/20 rounded-full h-4">
+                            <div class="${barColor} h-4 rounded-full transition-all duration-1000 flex items-center justify-end pr-2" style="width: ${percentage}%">
+                                <span class="text-white text-xs font-bold">${percentage.toFixed(1)}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            resultDiv.innerHTML = `
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h4 class="text-2xl font-bold text-white mb-2 flex items-center gap-2">
+                            ${question.title}
+                            <span class="text-sm ${question.active ? 'bg-green-600' : 'bg-red-600'} px-2 py-1 rounded">
+                                ${question.active ? 'ACTIVA' : 'FINALIZADA'}
+                            </span>
+                        </h4>
+                        ${question.description ? `<p class="text-white/70 mb-2">${question.description}</p>` : ''}
+                        <div class="text-sm text-white/60">
+                            ${question.active ? '🟢 En curso desde: ' + question.createdAt.toLocaleString() : `🔴 Finalizada: ${question.endedAt.toLocaleString()}`}
+                        </div>
+                    </div>
+                    <div class="text-right text-white/80 bg-white/10 rounded-lg p-4">
+                        <div class="text-2xl font-bold text-white">${totalVotes}</div>
+                        <div class="text-sm">votos totales</div>
+                        <div class="text-lg font-semibold text-blue-300">${totalParticipation.toFixed(2)}%</div>
+                        <div class="text-sm">participación</div>
+                        <div class="text-lg font-semibold text-green-300">$${totalAmount.toLocaleString()}</div>
+                        <div class="text-sm">monto total</div>
+                    </div>
+                </div>
+                ${optionsHtml}
+            `;
+
+            return resultDiv;
+        }
+
+        function refreshResults() {
+            updateResultsDisplay();
+            // Mostrar indicador de actualización
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '🔄 Actualizando...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1000);
+        }
+
+        function testPersistence() {
+            console.log('🧪 Iniciando test de persistencia...');
+            
+            // Verificar estado actual del localStorage
+            const currentData = localStorage.getItem(STORAGE_KEY);
+            console.log('📊 Estado actual del localStorage:', currentData ? 'Datos encontrados' : 'Sin datos');
+            
+            // Crear una pregunta de prueba única
+            const testId = Date.now();
+            const testQuestion = {
+                id: testId,
+                title: `🧪 Test Persistencia ${testId}`,
+                description: 'Pregunta de prueba para verificar que los datos se guardan y cargan correctamente',
+                options: ['Opción Test A', 'Opción Test B'],
+                votes: {
+                    'Opción Test A': { count: 0, percentage: 0, amount: 0 },
+                    'Opción Test B': { count: 0, percentage: 0, amount: 0 }
+                },
+                voters: new Set(),
+                active: true,
+                createdAt: new Date(),
+                endedAt: null
+            };
+
+            // Guardar estado anterior
+            const previousQuestionsCount = questions.length;
+            
+            // Agregar pregunta de prueba
+            questions.push(testQuestion);
+            addToHistory('Test Persistencia', `Pregunta de prueba creada (ID: ${testId})`);
+            
+            console.log('📝 Pregunta de prueba agregada, guardando...');
+            
+            // Forzar guardado y verificar
+            const saveResult = saveToStorage();
+            
+            if (saveResult) {
+                // Verificar inmediatamente después del guardado
+                setTimeout(() => {
+                    const savedData = localStorage.getItem(STORAGE_KEY);
+                    if (savedData) {
+                        try {
+                            const parsed = JSON.parse(savedData);
+                            const found = parsed.questions.find(q => q.id === testId);
+                            
+                            if (found && found.title.includes('Test Persistencia')) {
+                                console.log('✅ Test de guardado exitoso');
+                                
+                                // Test de carga: simular recarga de página
+                                const originalQuestions = [...questions];
+                                questions = []; // Limpiar temporalmente
+                                
+                                // Intentar cargar datos
+                                const loadResult = loadFromStorage();
+                                
+                                if (loadResult) {
+                                    const reloadedQuestion = questions.find(q => q.id === testId);
+                                    if (reloadedQuestion) {
+                                        showSuccessAlert('✅ Test completo exitoso: Datos se guardan y cargan correctamente');
+                                        console.log('✅ Test de persistencia completo exitoso');
+                                        console.log('📊 Detalles del test:', {
+                                            guardado: true,
+                                            cargado: true,
+                                            preguntaEncontrada: true,
+                                            totalPreguntas: questions.length,
+                                            versionDatos: parsed.version
+                                        });
+                                    } else {
+                                        showSuccessAlert('⚠️ Test parcial: Se guardó pero no se cargó correctamente');
+                                        console.log('⚠️ Test parcial: problema en la carga');
+                                    }
+                                } else {
+                                    showSuccessAlert('❌ Test fallido: Error en la carga de datos');
+                                    console.log('❌ Test fallido: error en loadFromStorage');
+                                    questions = originalQuestions; // Restaurar
+                                }
+                                
+                                // Limpiar pregunta de prueba
+                                questions = questions.filter(q => q.id !== testId);
+                                saveToStorage();
+                                
+                            } else {
+                                showSuccessAlert('❌ Test fallido: Pregunta de prueba no encontrada en datos guardados');
+                                console.log('❌ Test fallido: pregunta no encontrada');
+                                console.log('🔍 Preguntas encontradas:', parsed.questions.map(q => q.title));
+                            }
+                        } catch (parseError) {
+                            showSuccessAlert('❌ Test fallido: Error parseando datos guardados');
+                            console.error('❌ Error parseando datos:', parseError);
+                        }
+                    } else {
+                        showSuccessAlert('❌ Test fallido: No se encontraron datos en localStorage');
+                        console.log('❌ No hay datos en localStorage después del guardado');
+                    }
+                    
+                    // Actualizar pantallas
+                    updateModeratorPanel();
+                    updateVotingDisplay();
+                    updateResultsDisplay();
+                }, 500);
+                
+            } else {
+                showSuccessAlert('❌ Test fallido: Error en el proceso de guardado');
+                console.log('❌ saveToStorage retornó false');
+                
+                // Remover pregunta de prueba si el guardado falló
+                questions = questions.filter(q => q.id !== testId);
+                updateModeratorPanel();
+            }
+        }
+
+        function showStorageStatus() {
+            try {
+                const mainData = localStorage.getItem(STORAGE_KEY);
+                const backupData = localStorage.getItem(BACKUP_KEY);
+                
+                let statusMessage = '💾 Estado del Sistema de Almacenamiento\n\n';
+                
+                if (mainData) {
+                    const parsed = JSON.parse(mainData);
+                    statusMessage += `✅ Datos Principales: ENCONTRADOS\n`;
+                    statusMessage += `📊 Versión: ${parsed.version || 'No especificada'}\n`;
+                    statusMessage += `📝 Preguntas: ${parsed.questions?.length || 0}\n`;
+                    statusMessage += `📋 Historial: ${parsed.systemHistory?.length || 0} eventos\n`;
+                    statusMessage += `💾 Total guardados: ${parsed.totalSaves || 0}\n`;
+                    statusMessage += `🕒 Último guardado: ${parsed.lastSaved ? new Date(parsed.lastSaved).toLocaleString() : 'Desconocido'}\n`;
+                    statusMessage += `📦 Tamaño: ${(mainData.length / 1024).toFixed(2)} KB\n\n`;
+                } else {
+                    statusMessage += `❌ Datos Principales: NO ENCONTRADOS\n\n`;
+                }
+                
+                if (backupData) {
+                    statusMessage += `🔄 Backup: DISPONIBLE (${(backupData.length / 1024).toFixed(2)} KB)\n`;
+                } else {
+                    statusMessage += `❌ Backup: NO DISPONIBLE\n`;
+                }
+                
+                // Verificar capacidad de localStorage
+                try {
+                    const testKey = 'storageTest';
+                    const testData = 'x'.repeat(1024); // 1KB de prueba
+                    localStorage.setItem(testKey, testData);
+                    localStorage.removeItem(testKey);
+                    statusMessage += `✅ LocalStorage: FUNCIONAL\n`;
+                } catch (e) {
+                    statusMessage += `❌ LocalStorage: ERROR - ${e.message}\n`;
+                }
+                
+                // Verificar integridad
+                const integrity = verifyDataIntegrity();
+                statusMessage += `🔍 Integridad: ${integrity ? 'VÁLIDA' : 'INVÁLIDA'}\n`;
+                
+                alert(statusMessage);
+                console.log('💾 Estado del storage:', statusMessage);
+                
+            } catch (error) {
+                const errorMsg = `❌ Error verificando estado del storage: ${error.message}`;
+                alert(errorMsg);
+                console.error(errorMsg, error);
+            }
+        }
+
+        function exportData() {
+            const data = {
+                questions: questions,
+                systemHistory: systemHistory,
+                resultsHistory: resultsHistory,
+                exportDate: new Date().toISOString(),
+                version: '2.0',
+                source: 'Clínica Fátima Voting System'
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `clinica_fatima_votacion_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            addToHistory('Exportación', 'Datos del sistema exportados');
+            showSuccessAlert('📥 Datos exportados exitosamente');
+        }
+
+        // Modal de confirmación
+        function showConfirmModal(title, message, callback) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = callback;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function hideConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        function confirmAction() {
+            if (confirmCallback) {
+                confirmCallback();
+            }
+            hideConfirmModal();
+        }
+
+        // Event listeners
+        document.getElementById('moderatorPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkModeratorPassword();
+        });
+
+        document.getElementById('resultsPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkResultsPassword();
+        });
+
+        document.getElementById('voterCedula').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkVoterCedula();
+        });
+
+        // Auto-actualización de resultados cada 5 segundos
+        setInterval(() => {
+            if (!document.getElementById('resultsScreen').classList.contains('hidden')) {
+                updateResultsDisplay();
+            }
+        }, 5000);
+
+        // Inicializar sistema
+        function initializeSystem() {
+            if (!isLocalStorageAvailable()) { setTimeout(()=>showErrorIndicator('⚠️ Sin almacenamiento persistente: abre por http(s) o desactiva modo privado'), 200); }
+            // Primero cargar datos guardados
+            const dataLoaded = loadFromStorage();
+            
+            // Mostrar pantalla principal
+            showMainScreen();
+            
+            // Mensaje de bienvenida
+            console.log('🗳️ Sistema de Votación Accionistas iniciado');
+            console.log('👨‍💼 Contraseña de moderador: lucano123');
+            console.log('📊 Contraseña de resultados: lucano123');
+            console.log('📊 Total de accionistas registrados:', Object.keys(shareholders).length);
+            console.log('🔒 Sistema seguro con historial persistente activado');
+            
+            if (dataLoaded) {
+                console.log('✅ Datos anteriores cargados exitosamente');
+                console.log(`📊 ${questions.length} preguntas, ${systemHistory.length} eventos en historial`);
+                // Agregar entrada de historial por carga de datos
+                addToHistory('Sistema Iniciado', `Datos cargados: ${questions.length} preguntas, ${systemHistory.length} eventos`);
+            } else {
+                console.log('📝 Iniciando con datos en blanco');
+                // Agregar entrada inicial de historial
+                addToHistory('Sistema Iniciado', 'Primera vez - Sistema iniciado sin datos previos');
+            }
+        }
+
+        // Variable para evitar inicialización múltiple
+        let systemInitialized = false;
+
+        // Función de inicialización segura
+        function safeInitialize() {
+            if (!systemInitialized) {
+                systemInitialized = true;
+                initializeSystem();
+            }
+        }
+
+        // Inicializar cuando la página esté lista
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', safeInitialize);
+        } else {
+            // El DOM ya está listo
+            safeInitialize();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9725af58931ff77a',t:'MTc1NTczMjY5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
